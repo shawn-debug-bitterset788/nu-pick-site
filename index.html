@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>NU PICK</title>
+<meta name="claude:search" content="NU PICK is a game-based quiz website that helps BSIT and BSCS first-year students find out how they learn best. Players register, pick a learning style (Visual, Auditory, Reading/Writing or Kinesthetic), play a short intro-to-computing quiz and get a score with study tips. Navy blue and gold design. Similar to a VARK learning style quiz.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap">
+<style>
+:root{--bg:#0a1a3a;--surf:#12275a;--text:#f3f6ff;--mut:#a9b8de;--blue:#5b8cff;--gold:#f5b820;--line:#2a417f;--ok:#3ddc97;--bad:#ff6b6b;--ink:#1a1400;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#f2f5fd;--surf:#fff;--text:#0a1a3a;--mut:#4a5b86;--blue:#1f4fd1;--gold:#9a6f00;--line:#c9d4f0;--ok:#0f8a56;--bad:#c92f2f;color-scheme:light}}
+:root[data-theme="dark"]{--bg:#0a1a3a;--surf:#12275a;--text:#f3f6ff;--mut:#a9b8de;--blue:#5b8cff;--gold:#f5b820;--line:#2a417f;--ok:#3ddc97;--bad:#ff6b6b}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:400 1rem/1.55 "Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
+main{max-width:960px;margin:0 auto;padding:1.25rem}
+[hidden]{display:none!important}
+h1{font-size:clamp(2.2rem,6vw,3.8rem);line-height:1.05;margin:.4rem 0 1rem;font-weight:800;letter-spacing:-.02em;max-width:14ch}
+h2{font-size:1.35rem;line-height:1.3;margin:.5rem 0 1rem;font-weight:600}
+h3{margin:0 0 .25rem;font-size:1.1rem}
+p{margin:.3rem 0 1rem;max-width:62ch}
+.brand{font-weight:800;font-size:1.1rem;display:flex;align-items:center;gap:.5rem}
+.brand i{width:14px;height:14px;background:var(--gold);display:inline-block;transform:rotate(45deg)}
+.btn{font:inherit;font-weight:700;border:0;border-radius:10px;padding:.85rem 1.4rem;cursor:pointer;background:var(--gold);color:var(--ink)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.ghost{font:inherit;border:1px solid var(--line);background:transparent;color:var(--text);border-radius:10px;padding:.6rem 1rem;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.hero{padding:2.5rem 0 1.5rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1rem;margin:1.5rem 0}
+.card{background:var(--surf);border:1px solid var(--line);border-radius:14px;padding:1.1rem;text-align:left;color:var(--text);font:inherit}
+.card .em{font-size:1.8rem}
+.card p{color:var(--mut);margin:.2rem 0 .6rem;font-size:.95rem}
+.card small{color:var(--gold);font-weight:600}
+.pick{cursor:pointer;width:100%}
+.pick[aria-pressed="true"]{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold)}
+label{font-weight:600;display:block;margin:.5rem 0}
+input[type=text]{font:inherit;width:100%;max-width:360px;padding:.75rem;border-radius:10px;border:1px solid var(--line);background:var(--surf);color:var(--text)}
+.bar{height:10px;background:var(--surf);border-radius:99px;overflow:hidden;border:1px solid var(--line)}
+.bar div{height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--gold));transition:width .4s}
+.hud{display:flex;justify-content:space-between;gap:1rem;color:var(--mut);margin:.6rem 0 1rem;font-weight:600}
+.opts{display:grid;gap:.6rem}
+.opt,.chip{font:inherit;text-align:left;padding:.85rem 1rem;border-radius:10px;border:1px solid var(--line);background:var(--surf);color:var(--text);cursor:pointer}
+.opt:hover:not(:disabled),.chip:hover:not(:disabled){border-color:var(--blue)}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 20%,var(--surf))}
+.opt.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 20%,var(--surf))}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin:.5rem 0}
+.chip{text-align:center}.chip:disabled{opacity:.35}
+.picked{min-height:2.4rem;padding:.5rem .8rem;border:1px dashed var(--blue);border-radius:10px;margin:.5rem 0;color:var(--gold);font-weight:600}
+pre.vis{background:var(--surf);border:1px solid var(--line);border-radius:12px;padding:1rem;overflow-x:auto;font:600 1rem/1.4 ui-monospace,Menlo,Consolas,monospace;color:var(--gold);margin:0 0 1rem}
+blockquote{margin:0 0 1rem;padding:.8rem 1rem;border-left:4px solid var(--gold);background:var(--surf);border-radius:0 10px 10px 0;max-width:62ch}
+.fb{margin-top:1rem;padding:.8rem 1rem;border-radius:10px;background:var(--surf);border:1px solid var(--line)}
+.row{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:1rem;align-items:center}
+.big{font-size:3.4rem;font-weight:800;color:var(--gold);line-height:1}
+ul.tips{padding-left:1.2rem;max-width:62ch}
+header{display:flex;justify-content:space-between;align-items:center;padding:.5rem 0}
+@media (prefers-reduced-motion:reduce){.bar div{transition:none}}
+</style>
+</head>
+<body>
+<main>
+<header><div class="brand"><i></i>NU PICK</div><span style="color:var(--mut);font-size:.9rem">for BSIT &amp; BSCS students</span></header>
+
+<section id="home">
+  <div class="hero">
+    <h1>Find out how you learn best.</h1>
+    <p>Play a five-question game in the learning style you prefer, then see how well it works for you. Students who study the wrong way waste hours. A few minutes here can save them.</p>
+    <button class="btn" id="go">Register and play</button>
+  </div>
+  <div class="grid" id="snips"></div>
+</section>
+
+<section id="reg" hidden>
+  <h2>Create your player</h2>
+  <label for="nm">Your name</label>
+  <input type="text" id="nm" maxlength="24" placeholder="e.g. Alex" autocomplete="given-name">
+  <label style="margin-top:1.2rem">Choose the way you like to learn</label>
+  <div class="grid" id="picks"></div>
+  <div class="row"><button class="btn" id="start" disabled>Start quiz</button><button class="ghost" id="back1">Back</button></div>
+</section>
+
+<section id="quiz" hidden>
+  <div class="bar"><div id="prog"></div></div>
+  <div class="hud"><span id="count"></span><span id="score"></span></div>
+  <div id="qbox"></div>
+</section>
+
+<section id="res" hidden>
+  <p id="rname" style="color:var(--mut);margin-bottom:.2rem"></p>
+  <div class="big" id="rpct"></div>
+  <h2 id="rtitle" style="margin-top:.8rem"></h2>
+  <p id="rmsg"></p>
+  <ul class="tips" id="rtips"></ul>
+  <div class="row"><button class="btn" id="again">Back to start</button></div>
+</section>
+</main>
+
+<script>
+const S={
+V:{n:'Visual',e:'👁️',d:'Learn from diagrams, flowcharts and pictures.',s:'Read a diagram, answer the question.',tips:['Redraw notes as flowcharts, mind maps and tables.','Use colors to mark types of information.','Watch visualizers for code, like Python Tutor.']},
+A:{n:'Auditory',e:'🎧',d:'Learn by listening and talking things through.',s:'Press play and hear the question read aloud.',tips:['Explain a topic out loud as if teaching a classmate.','Record short summaries and replay them.','Join study calls and talk through problems in a group.']},
+R:{n:'Reading/Writing',e:'📖',d:'Learn from text, notes and lists.',s:'Read a short passage, then answer in words.',tips:['Rewrite lecture notes in your own words.','Make glossaries of key terms and definitions.','Read documentation, then summarize it in a paragraph.']},
+K:{n:'Kinesthetic',e:'🕹️',d:'Learn by doing, tracing and trying.',s:'Tap, sort and trace code by hand.',tips:['Type out every example instead of copying it.','Trace code on paper, line by line.','Build small projects as soon as you learn a concept.']}};
+const Q={
+V:[
+{t:'mc',vis:'[Start] → [Read x] → < x &gt; 0 ? >\n                      yes → Print "Positive"\n                      no  → Print "Not positive"',q:'If x is −3, what does this flowchart print?',o:['Positive','Not positive','Nothing','An error'],a:1,why:'−3 is not greater than 0, so it follows the “no” path.'},
+{t:'mc',vis:'place value:  8   4   2   1\nbits:         1   0   1   1',q:'What is this binary number in decimal?',o:['9','10','11','13'],a:2,why:'8 + 2 + 1 = 11.'},
+{t:'mc',vis:'index:  0   1   2   3\nvalue: [7] [4] [9] [2]',q:'What is arr[2]?',o:['4','9','2','7'],a:1,why:'Indexes start at 0, so index 2 holds 9.'},
+{t:'mc',vis:'push 1, push 2, push 3, pop\n\n  ┌───┐\n  │ 3 │ ← top\n  │ 2 │\n  │ 1 │\n  └───┘  (after the 3 pushes)',q:'After the pop, which value is on top?',o:['1','2','3','Empty'],a:1,why:'A stack removes the last item added, so 3 leaves and 2 is on top.'},
+{t:'mc',vis:'      1\n     ╱ ╲\n    2   3\n   ╱ ╲\n  4   5',q:'How many leaf nodes (nodes with no children) does this tree have?',o:['2','3','4','5'],a:1,why:'Nodes 3, 4 and 5 have no children.'}],
+A:[
+{t:'mc',say:1,q:'What does CPU stand for?',o:['Central Processing Unit','Computer Personal Unit','Core Program Utility','Central Program Upload'],a:0,why:'CPU is the Central Processing Unit, the brain of the computer.'},
+{t:'mc',say:1,q:'What does HTML stand for?',o:['High Text Machine Language','HyperText Markup Language','Home Tool Markup Language','Hyper Transfer Mode Language'],a:1,why:'HTML is HyperText Markup Language, used to structure web pages.'},
+{t:'mc',say:1,q:'In programming, what is a loop?',o:['A way to store text','A bug in the code','A block of code that repeats','A type of file'],a:2,why:'A loop repeats a block of code until a condition is met.'},
+{t:'mc',say:1,q:'Which of these is an output device?',o:['Keyboard','Mouse','Microphone','Monitor'],a:3,why:'A monitor shows output. The others send input.'},
+{t:'mc',say:1,q:'In software, what does the word “bug” mean?',o:['A virus','A mistake in a program','A new feature','A slow computer'],a:1,why:'A bug is an error that makes software behave wrongly.'}],
+R:[
+{t:'mc',pass:'A variable is a named place in memory that stores a value. Its value can change while a program runs, while a constant stays fixed.',q:'According to the passage, how is a variable different from a constant?',o:['Its value can change','It is stored on disk','It has no name','It cannot hold numbers'],a:0,why:'The passage says a variable’s value can change while a constant stays fixed.'},
+{t:'mc',pass:'An algorithm is a finite, step-by-step set of instructions that solves a problem.',q:'Which two qualities does the passage say an algorithm has?',o:['Fast and short','Finite and step-by-step','Visual and colorful','Random and flexible'],a:1,why:'The definition says finite and step-by-step.'},
+{t:'mc',q:'Which is a valid variable name in most programming languages?',o:['2cats','my-var','total_score','class name'],a:2,why:'Names can’t start with a digit or contain hyphens or spaces.'},
+{t:'mc',q:'Which data type is best for storing true or false?',o:['String','Integer','Float','Boolean'],a:3,why:'Boolean holds exactly two values: true and false.'},
+{t:'txt',q:'Type the Python keyword used to define a function.',ans:['def'],why:'Functions in Python start with def.'}],
+K:[
+{t:'ord',q:'Tap the steps in the order a simple program runs them.',o:['Show the result','Read the input','Run the matching branch','Check the condition'],ans:['Read the input','Check the condition','Run the matching branch','Show the result'],why:'Input first, then the check, then the branch, then output.'},
+{t:'mc',q:'Trace it by hand:  x = 2;  x = x + 3;  x = x * 2.  What is x?',o:['7','10','12','5'],a:1,why:'2 + 3 = 5, then 5 × 2 = 10.'},
+{t:'mc',q:'for i in range(3): print(i) — how many times does it print?',o:['2','3','4','0'],a:1,why:'range(3) gives 0, 1 and 2, so it prints 3 times.'},
+{t:'ord',q:'Tap the numbers to sort them from smallest to largest.',o:['8','3','5','1'],ans:['1','3','5','8'],why:'Sorted ascending: 1, 3, 5, 8.'},
+{t:'mc',q:'You type print("Hi") and press Run. What appears on screen?',o:['print("Hi")','"Hi"','Hi','Nothing'],a:2,why:'print shows the text without the quotation marks.'}]};
+
+const $=s=>document.querySelector(s);
+const st={name:'',k:null,i:0,pts:0,right:0,streak:0,lock:false,sel:[]};
+function show(id){document.querySelectorAll('main>section').forEach(s=>s.hidden=s.id!==id);scrollTo(0,0)}
+
+$('#snips').innerHTML=Object.values(S).map(s=>`<div class="card"><div class="em">${s.e}</div><h3>${s.n}</h3><p>${s.d}</p><small>${s.s}</small></div>`).join('');
+$('#picks').innerHTML=Object.entries(S).map(([k,s])=>`<button class="card pick" aria-pressed="false" data-k="${k}"><div class="em">${s.e}</div><h3>${s.n}</h3><p>${s.d}</p></button>`).join('');
+
+function ready(){$('#start').disabled=!st.k}
+$('#go').onclick=()=>show('reg');
+$('#back1').onclick=()=>show('home');
+$('#picks').onclick=e=>{const b=e.target.closest('.pick');if(!b)return;st.k=b.dataset.k;document.querySelectorAll('.pick').forEach(x=>x.setAttribute('aria-pressed',x===b));ready()};
+$('#start').onclick=()=>{st.name=$('#nm').value.trim()||'Player';Object.assign(st,{i:0,pts:0,right:0,streak:0});show('quiz');render()};
+$('#again').onclick=()=>{st.k=null;$('#nm').value='';document.querySelectorAll('.pick').forEach(x=>x.setAttribute('aria-pressed','false'));ready();show('home')};
+
+function render(){
+  const q=Q[st.k][st.i];st.lock=false;st.sel=[];
+  $('#prog').style.width=(st.i/5*100)+'%';
+  $('#count').textContent=`${S[st.k].n} quiz · Question ${st.i+1} of 5`;
+  $('#score').textContent=`${st.pts} pts${st.streak>1?' · 🔥 '+st.streak+' in a row':''}`;
+  let h='';
+  if(q.say)h+=`<button class="ghost" id="listen" style="margin-bottom:1rem">🔊 Listen to the question</button>`;
+  if(q.pass)h+=`<blockquote>${q.pass}</blockquote>`;
+  if(q.vis)h+=`<pre class="vis">${q.vis}</pre>`;
+  h+=`<h2>${q.q}</h2>`;
+  if(q.t==='mc')h+=`<div class="opts">${q.o.map((o,j)=>`<button class="opt" data-j="${j}">${o}</button>`).join('')}</div>`;
+  if(q.t==='ord')h+=`<div class="picked" id="picked">Your order: tap the items below</div><div class="chips">${q.o.map((o,j)=>`<button class="chip" data-j="${j}">${o}</button>`).join('')}</div><button class="ghost" id="clr">Clear</button>`;
+  if(q.t==='txt')h+=`<input type="text" id="ti" placeholder="Type your answer" autocomplete="off"><div class="row"><button class="btn" id="chk">Check answer</button></div>`;
+  h+=`<div id="fb"></div>`;
+  $('#qbox').innerHTML=h;
+  if(q.say)$('#listen').onclick=()=>{try{speechSynthesis.cancel();const t=q.q+'. '+q.o.map((o,j)=>'Option '+'ABCD'[j]+': '+o).join('. ');speechSynthesis.speak(new SpeechSynthesisUtterance(t))}catch(e){}};
+  if(q.t==='txt'){const go=()=>{if(st.lock)return;const v=$('#ti').value.trim().toLowerCase();if(!v)return;done(q.ans.includes(v),q)};$('#chk').onclick=go;$('#ti').onkeydown=e=>{if(e.key==='Enter')go()}}
+}
+$('#qbox').addEventListener('click',e=>{
+  if(st.lock)return;const q=Q[st.k][st.i];
+  const o=e.target.closest('.opt');
+  if(o){const j=+o.dataset.j;document.querySelectorAll('.opt').forEach((b,x)=>{b.disabled=true;if(x===q.a)b.classList.add('ok');else if(x===j)b.classList.add('bad')});done(j===q.a,q);return}
+  const c=e.target.closest('.chip');
+  if(c){c.disabled=true;st.sel.push(c.textContent);$('#picked').textContent='Your order: '+st.sel.join(' → ');if(st.sel.length===q.o.length)done(st.sel.join('|')===q.ans.join('|'),q);return}
+  if(e.target.id==='clr'){st.sel=[];$('#picked').textContent='Your order: tap the items below';document.querySelectorAll('.chip').forEach(b=>b.disabled=false)}
+});
+function done(ok,q){
+  st.lock=true;
+  if(ok){st.right++;st.streak++;st.pts+=10+(st.streak>1?5:0)}else st.streak=0;
+  document.querySelectorAll('.chip,#chk,#ti,#clr').forEach(b=>b.disabled=true);
+  $('#score').textContent=`${st.pts} pts${st.streak>1?' · 🔥 '+st.streak+' in a row':''}`;
+  const last=st.i===4;
+  $('#fb').innerHTML=`<div class="fb"><strong style="color:var(${ok?'--ok':'--bad'})">${ok?'Correct!':'Not quite.'}</strong> ${q.why}</div><div class="row"><button class="btn" id="nx">${last?'See my result':'Next question'}</button></div>`;
+  $('#nx').focus();
+  $('#nx').onclick=()=>{try{speechSynthesis.cancel()}catch(e){}if(last)finish();else{st.i++;render()}};
+}
+function finish(){
+  const p=Math.round(st.right/5*100),s=S[st.k];
+  $('#prog').style.width='100%';
+  $('#rname').textContent=`${st.name} · ${s.n} quiz · ${st.right} of 5 correct · ${st.pts} pts`;
+  $('#rpct').textContent=p+'%';
+  let t,m,tips=s.tips;
+  if(p>=80){t='Proficient: this style works for you.';m=`Great work, ${st.name}! You handled the ${s.n.toLowerCase()} format with confidence. Keep studying the way you like. It’s clearly paying off.`;tips=['Keep using this style for new topics.','Challenge yourself with harder material in the same format.','Teach a classmate. It locks in what you know.']}
+  else if(p>=40){t='Developing: you’re getting there.';m=`Not bad, ${st.name}. You have the basics, and some habits would help this style work harder for you:`}
+  else{t='Struggling: this style may not be your best fit.';m=`This round was tough, ${st.name}. Try these tips for ${s.n.toLowerCase()} learning, or register again and test another style to compare your results:`}
+  $('#rtitle').textContent=t;$('#rmsg').textContent=m;
+  $('#rtips').innerHTML=tips.map(x=>`<li>${x}</li>`).join('');
+  show('res');
+}
+</script>
+</body>
+</html>
