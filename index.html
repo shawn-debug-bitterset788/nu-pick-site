@@ -2,194 +2,257 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>NU PICK</title>
-<meta name="claude:search" content="NU PICK is a game-based quiz website that helps BSIT and BSCS first-year students find out how they learn best. Players register, pick a learning style (Visual, Auditory, Reading/Writing or Kinesthetic), play a short intro-to-computing quiz and get a score with study tips. Navy blue and gold design. Similar to a VARK learning style quiz.">
+<title>NU Pick</title>
+<meta name="claude:search" content="NU Pick is a browser-based programming quizlet for BSIT and BSCS students. Students log in, play code-reading quizzes on a dual-screen layout, get a code outcome result with explanations, streaks and a leaderboard. Professors edit questions, timers and publish. Navy and gold design.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap">
 <style>
-:root{--bg:#0a1a3a;--surf:#12275a;--text:#f3f6ff;--mut:#a9b8de;--blue:#5b8cff;--gold:#f5b820;--line:#2a417f;--ok:#3ddc97;--bad:#ff6b6b;--ink:#1a1400;
+:root{--bg:#0a1a3a;--surf:#12275a;--text:#f3f6ff;--mut:#a9b8de;--blue:#5b8cff;--gold:#f5b820;--line:#2a417f;--ok:#3ddc97;--bad:#ff6b6b;--warn:#ffb454;--ink:#1a1400;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
-@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#f2f5fd;--surf:#fff;--text:#0a1a3a;--mut:#4a5b86;--blue:#1f4fd1;--gold:#9a6f00;--line:#c9d4f0;--ok:#0f8a56;--bad:#c92f2f;color-scheme:light}}
-:root[data-theme="dark"]{--bg:#0a1a3a;--surf:#12275a;--text:#f3f6ff;--mut:#a9b8de;--blue:#5b8cff;--gold:#f5b820;--line:#2a417f;--ok:#3ddc97;--bad:#ff6b6b}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#f2f5fd;--surf:#fff;--text:#0a1a3a;--mut:#4a5b86;--blue:#1f4fd1;--gold:#9a6f00;--line:#c9d4f0;--ok:#0f8a56;--bad:#c92f2f;--warn:#a85d00;color-scheme:light}}
+:root[data-theme="dark"]{--bg:#0a1a3a;--surf:#12275a;--text:#f3f6ff;--mut:#a9b8de;--blue:#5b8cff;--gold:#f5b820}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font:400 1rem/1.55 "Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
-main{max-width:960px;margin:0 auto;padding:1.25rem}
+body{margin:0;background:var(--bg);color:var(--text);font:400 1rem/1.5 "Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
+main{max-width:760px;margin:0 auto;padding:1rem 1.1rem 3rem}
 [hidden]{display:none!important}
-h1{font-size:clamp(2.2rem,6vw,3.8rem);line-height:1.05;margin:.4rem 0 1rem;font-weight:800;letter-spacing:-.02em;max-width:14ch}
-h2{font-size:1.35rem;line-height:1.3;margin:.5rem 0 1rem;font-weight:600}
-h3{margin:0 0 .25rem;font-size:1.1rem}
-p{margin:.3rem 0 1rem;max-width:62ch}
-.brand{font-weight:800;font-size:1.1rem;display:flex;align-items:center;gap:.5rem}
-.brand i{width:14px;height:14px;background:var(--gold);display:inline-block;transform:rotate(45deg)}
-.btn{font:inherit;font-weight:700;border:0;border-radius:10px;padding:.85rem 1.4rem;cursor:pointer;background:var(--gold);color:var(--ink)}
-.btn:disabled{opacity:.45;cursor:not-allowed}
-.ghost{font:inherit;border:1px solid var(--line);background:transparent;color:var(--text);border-radius:10px;padding:.6rem 1rem;cursor:pointer}
-button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
-.hero{padding:2.5rem 0 1.5rem}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1rem;margin:1.5rem 0}
-.card{background:var(--surf);border:1px solid var(--line);border-radius:14px;padding:1.1rem;text-align:left;color:var(--text);font:inherit}
-.card .em{font-size:1.8rem}
-.card p{color:var(--mut);margin:.2rem 0 .6rem;font-size:.95rem}
-.card small{color:var(--gold);font-weight:600}
-.pick{cursor:pointer;width:100%}
-.pick[aria-pressed="true"]{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold)}
-label{font-weight:600;display:block;margin:.5rem 0}
-input[type=text]{font:inherit;width:100%;max-width:360px;padding:.75rem;border-radius:10px;border:1px solid var(--line);background:var(--surf);color:var(--text)}
-.bar{height:10px;background:var(--surf);border-radius:99px;overflow:hidden;border:1px solid var(--line)}
-.bar div{height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--gold));transition:width .4s}
-.hud{display:flex;justify-content:space-between;gap:1rem;color:var(--mut);margin:.6rem 0 1rem;font-weight:600}
-.opts{display:grid;gap:.6rem}
-.opt,.chip{font:inherit;text-align:left;padding:.85rem 1rem;border-radius:10px;border:1px solid var(--line);background:var(--surf);color:var(--text);cursor:pointer}
-.opt:hover:not(:disabled),.chip:hover:not(:disabled){border-color:var(--blue)}
-.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 20%,var(--surf))}
-.opt.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 20%,var(--surf))}
-.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin:.5rem 0}
-.chip{text-align:center}.chip:disabled{opacity:.35}
-.picked{min-height:2.4rem;padding:.5rem .8rem;border:1px dashed var(--blue);border-radius:10px;margin:.5rem 0;color:var(--gold);font-weight:600}
-pre.vis{background:var(--surf);border:1px solid var(--line);border-radius:12px;padding:1rem;overflow-x:auto;font:600 1rem/1.4 ui-monospace,Menlo,Consolas,monospace;color:var(--gold);margin:0 0 1rem}
-blockquote{margin:0 0 1rem;padding:.8rem 1rem;border-left:4px solid var(--gold);background:var(--surf);border-radius:0 10px 10px 0;max-width:62ch}
-.fb{margin-top:1rem;padding:.8rem 1rem;border-radius:10px;background:var(--surf);border:1px solid var(--line)}
-.row{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:1rem;align-items:center}
+h1{font-size:clamp(2rem,6vw,3.2rem);line-height:1.05;margin:.6rem 0;font-weight:800;letter-spacing:-.02em}
+h2{font-size:1.2rem;margin:.4rem 0 .8rem;font-weight:600}
+p{margin:.3rem 0 1rem;color:var(--mut)}
+header{display:flex;justify-content:space-between;align-items:center;gap:.6rem;padding:.4rem 0 .8rem}
+.brand{font-weight:800;font-size:1.15rem;display:flex;align-items:center;gap:.5rem}
+.brand i{width:14px;height:14px;background:var(--gold);transform:rotate(45deg);display:inline-block}
+.btn{font:inherit;font-weight:700;border:0;border-radius:10px;padding:.7rem 1.2rem;cursor:pointer;background:var(--gold);color:var(--ink)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.ghost{font:inherit;border:1px solid var(--line);background:transparent;color:var(--text);border-radius:10px;padding:.55rem .9rem;cursor:pointer}
+.ghost:disabled{opacity:.4;cursor:not-allowed}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+input,textarea,select{font:inherit;width:100%;padding:.6rem .7rem;border-radius:10px;border:1px solid var(--line);background:var(--surf);color:var(--text)}
+textarea{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9rem}
+label{display:block;font-weight:600;margin:.6rem 0 .2rem;font-size:.92rem}
+.card{background:var(--surf);border:1px solid var(--line);border-radius:14px;padding:1rem;margin-bottom:.8rem}
+.row{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center}
+.grow{flex:1}
+.demo{font-size:.88rem;color:var(--mut);border:1px dashed var(--line);border-radius:10px;padding:.5rem .8rem;margin:1rem 0}
+.err{color:var(--bad);min-height:1.4rem;font-weight:600}
+.stat{display:flex;gap:1.5rem;flex-wrap:wrap;margin:.6rem 0 1.2rem}
+.stat b{display:block;font-size:2rem;color:var(--gold);line-height:1}
+.bar{height:10px;background:var(--bg);border-radius:99px;overflow:hidden;border:1px solid var(--line);margin:.5rem 0}
+.bar div{height:100%;background:linear-gradient(90deg,var(--blue),var(--gold))}
+.tag{font-size:.78rem;border:1px solid var(--line);border-radius:99px;padding:.1rem .6rem;color:var(--mut)}
+/* DS layout */
+.ds{max-width:560px;margin:0 auto}
+.scr{border:3px solid var(--line);border-radius:16px;padding:.9rem}
+.top{background:#07122b;color:#f5b820;min-height:190px}
+.hinge{height:14px;background:linear-gradient(var(--line),transparent);margin:0 12px}
+.bot{background:var(--surf)}
+.tb{display:flex;justify-content:space-between;align-items:center;gap:.5rem;color:#a9b8de;font-size:.9rem;margin-bottom:.6rem}
+#code{font:600 .95rem/1.5 ui-monospace,Menlo,Consolas,monospace;overflow-x:auto;white-space:pre}
+#code b{color:#5b8cff;display:inline-block;width:2rem;font-weight:400}
+.pbtn{background:transparent;border:1px solid #2a417f;color:#f3f6ff;border-radius:8px;padding:.25rem .6rem;cursor:pointer;font:inherit}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
+.opt{font:inherit;text-align:left;padding:.8rem;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--text);cursor:pointer}
+.opt.sel{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold)}
+.nav{display:flex;gap:.5rem;margin-top:.8rem}
+.nav .btn{margin-left:auto}
+#pause{position:fixed;inset:0;background:rgba(5,10,25,.8);display:flex;align-items:center;justify-content:center;z-index:5}
+#pause div{background:var(--surf);border:1px solid var(--line);border-radius:14px;padding:1.5rem;text-align:center}
+/* results */
 .big{font-size:3.4rem;font-weight:800;color:var(--gold);line-height:1}
-ul.tips{padding-left:1.2rem;max-width:62ch}
-header{display:flex;justify-content:space-between;align-items:center;padding:.5rem 0}
-@media (prefers-reduced-motion:reduce){.bar div{transition:none}}
+.con{font:600 .95rem/1.6 ui-monospace,Menlo,Consolas,monospace;background:#07122b;color:#f3f6ff;border-radius:12px;padding:.9rem;white-space:pre-wrap;margin:.8rem 0}
+.ex{border-left:4px solid var(--gold);padding:.4rem .8rem;margin:.6rem 0;background:var(--surf);border-radius:0 10px 10px 0}
+ol.lb{padding-left:1.4rem}ol.lb li{padding:.25rem 0}ol.lb .me{color:var(--gold);font-weight:700}
+.lik{display:flex;gap:.4rem;margin:.4rem 0}.lik button{flex:1;font:inherit;font-weight:700;padding:.6rem;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--text);cursor:pointer}
+.lik button[aria-pressed="true"]{background:var(--gold);color:var(--ink);border-color:var(--gold)}
+/* editor */
+.tabs{display:flex;gap:.4rem;margin:.6rem 0 1rem}
+.tabs button[aria-selected="true"]{background:var(--blue);color:#fff;border-color:var(--blue)}
+details{background:var(--surf);border:1px solid var(--line);border-radius:12px;padding:.6rem .9rem;margin-bottom:.6rem}
+summary{cursor:pointer;font-weight:600}
+.orow{display:flex;gap:.5rem;align-items:center;margin:.3rem 0;font-weight:400}.orow input[type=radio]{width:auto}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(1.2rem + env(safe-area-inset-bottom,0px));background:var(--gold);color:var(--ink);font-weight:700;padding:.6rem 1.1rem;border-radius:10px;z-index:6}
+@media (max-width:480px){.opts{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <main>
-<header><div class="brand"><i></i>NU PICK</div><span style="color:var(--mut);font-size:.9rem">for BSIT &amp; BSCS students</span></header>
+<header><div class="brand"><i></i>NU Pick</div><div class="row" id="who" hidden><span class="tag" id="role"></span><button class="ghost" id="out">Log out</button></div></header>
 
-<section id="home">
-  <div class="hero">
-    <h1>Find out how you learn best.</h1>
-    <p>Play a five-question game in the learning style you prefer, then see how well it works for you. Students who study the wrong way waste hours. A few minutes here can save them.</p>
-    <button class="btn" id="go">Register and play</button>
+<section id="login">
+  <h1>Pick Your Style. Play. Learn Better.</h1>
+  <p>NU Pick: Programming Language Quizlet for BSIT and BSCS students.</p>
+  <div class="card">
+    <label for="u">Username</label><input id="u" autocomplete="username">
+    <label for="pw">Password</label><input id="pw" type="password" autocomplete="current-password">
+    <div class="err" id="lerr"></div>
+    <div class="row"><button class="btn" id="li">Log in</button></div>
+    <div class="demo">Demo accounts: <b>student</b> / play123 · <b>prof</b> / host123</div>
+    <div class="row"><button class="ghost" disabled>▶ Play</button><button class="ghost" disabled>✎ Edit</button><span class="tag">Unlocked after login</span></div>
   </div>
-  <div class="grid" id="snips"></div>
 </section>
 
-<section id="reg" hidden>
-  <h2>Create your player</h2>
-  <label for="nm">Your name</label>
-  <input type="text" id="nm" maxlength="24" placeholder="e.g. Alex" autocomplete="given-name">
-  <label style="margin-top:1.2rem">Choose the way you like to learn</label>
-  <div class="grid" id="picks"></div>
-  <div class="row"><button class="btn" id="start" disabled>Start quiz</button><button class="ghost" id="back1">Back</button></div>
+<section id="dash" hidden>
+  <h1 id="hi"></h1>
+  <div class="stat"><div><b id="stk">0</b>day streak 🔥</div><div><b id="mas">0%</b>overall mastery</div></div>
+  <div class="row" style="margin-bottom:1rem"><h2 class="grow" style="margin:0">Choose a language to play</h2><button class="ghost" id="toEdit">✎ Edit quizlets</button></div>
+  <div id="courses"></div>
 </section>
 
-<section id="quiz" hidden>
-  <div class="bar"><div id="prog"></div></div>
-  <div class="hud"><span id="count"></span><span id="score"></span></div>
-  <div id="qbox"></div>
+<section id="play" hidden>
+  <div class="ds">
+    <div class="scr top">
+      <div class="tb"><span>Progress <b id="pp">0%</b></span><span id="tm"></span><button class="pbtn" id="pz">⏸ Pause</button></div>
+      <div id="code"></div>
+    </div>
+    <div class="hinge"></div>
+    <div class="scr bot" id="qq"></div>
+    <div class="nav"><button class="ghost" id="prev">◀ Previous</button><button class="ghost" id="skip">Skip</button><button class="btn" id="next">Next</button></div>
+  </div>
+  <div id="pause" hidden><div><h2>Paused</h2><div class="row"><button class="btn" id="rs">Resume</button><button class="ghost" id="ex">Exit to menu</button></div></div></div>
 </section>
 
 <section id="res" hidden>
-  <p id="rname" style="color:var(--mut);margin-bottom:.2rem"></p>
-  <div class="big" id="rpct"></div>
-  <h2 id="rtitle" style="margin-top:.8rem"></h2>
-  <p id="rmsg"></p>
-  <ul class="tips" id="rtips"></ul>
-  <div class="row"><button class="btn" id="again">Back to start</button></div>
+  <p id="rl" style="margin:0"></p>
+  <div class="big" id="rp"></div>
+  <pre class="con" id="rc"></pre>
+  <div class="stat"><div><b id="rs2">0</b>day streak 🔥</div></div>
+  <h2>Explanations</h2><div id="rx"></div>
+  <h2>Leaderboard <span class="tag">sample players</span></h2><ol class="lb" id="lb"></ol>
+  <div class="card"><h2>How was NU Pick?</h2>
+    <div class="lik" id="lik"></div><p style="margin:0 0 .6rem;font-size:.85rem">1 = very dissatisfied · 5 = very satisfied</p>
+    <label for="fbt">Anything else? (optional)</label><textarea id="fbt" rows="2" style="font-family:inherit"></textarea>
+    <div class="row" style="margin-top:.6rem"><button class="btn" id="fbs">Send feedback</button><span id="fbm" class="tag" hidden>Thanks for your feedback!</span></div></div>
+  <button class="btn" id="rb">Back to dashboard</button>
+</section>
+
+<section id="edit" hidden>
+  <div class="row"><h1 class="grow" style="font-size:1.8rem">Host tools</h1><button class="ghost" id="eb">← Dashboard</button></div>
+  <div class="tabs" role="tablist"><button class="ghost" role="tab" id="t1" aria-selected="false">Code Editor</button><button class="ghost" role="tab" id="t2" aria-selected="true">Quizlet Modifier</button></div>
+  <div id="p1" hidden>
+    <div class="card"><h2>Code Editor <span class="tag">advanced · coming soon</span></h2>
+    <p>Planned: a toolbox and coding field where you add or omit blocks of code and assign questions to each block, plus an Errors List that checks the assembled code can actually run.</p></div>
+  </div>
+  <div id="p2">
+    <div class="card"><div class="row"><div class="grow"><label for="ecs">Quizlet</label><select id="ecs"></select></div>
+      <div><label for="esecs">Seconds per question</label><input id="esecs" type="number" min="5" max="120" style="width:110px"></div>
+      <label style="display:flex;gap:.4rem;align-items:center;margin-top:1.4rem"><input type="checkbox" id="etm" style="width:auto"> Timer on</label></div></div>
+    <div id="qlist"></div>
+    <div class="row"><button class="ghost" id="addq">+ Add question</button><button class="btn" id="pub">Publish</button></div>
+  </div>
 </section>
 </main>
+<div id="toast" hidden></div>
 
 <script>
-const S={
-V:{n:'Visual',e:'👁️',d:'Learn from diagrams, flowcharts and pictures.',s:'Read a diagram, answer the question.',tips:['Redraw notes as flowcharts, mind maps and tables.','Use colors to mark types of information.','Watch visualizers for code, like Python Tutor.']},
-A:{n:'Auditory',e:'🎧',d:'Learn by listening and talking things through.',s:'Press play and hear the question read aloud.',tips:['Explain a topic out loud as if teaching a classmate.','Record short summaries and replay them.','Join study calls and talk through problems in a group.']},
-R:{n:'Reading/Writing',e:'📖',d:'Learn from text, notes and lists.',s:'Read a short passage, then answer in words.',tips:['Rewrite lecture notes in your own words.','Make glossaries of key terms and definitions.','Read documentation, then summarize it in a paragraph.']},
-K:{n:'Kinesthetic',e:'🕹️',d:'Learn by doing, tracing and trying.',s:'Tap, sort and trace code by hand.',tips:['Type out every example instead of copying it.','Trace code on paper, line by line.','Build small projects as soon as you learn a concept.']}};
-const Q={
-V:[
-{t:'mc',vis:'[Start] → [Read x] → < x &gt; 0 ? >\n                      yes → Print "Positive"\n                      no  → Print "Not positive"',q:'If x is −3, what does this flowchart print?',o:['Positive','Not positive','Nothing','An error'],a:1,why:'−3 is not greater than 0, so it follows the “no” path.'},
-{t:'mc',vis:'place value:  8   4   2   1\nbits:         1   0   1   1',q:'What is this binary number in decimal?',o:['9','10','11','13'],a:2,why:'8 + 2 + 1 = 11.'},
-{t:'mc',vis:'index:  0   1   2   3\nvalue: [7] [4] [9] [2]',q:'What is arr[2]?',o:['4','9','2','7'],a:1,why:'Indexes start at 0, so index 2 holds 9.'},
-{t:'mc',vis:'push 1, push 2, push 3, pop\n\n  ┌───┐\n  │ 3 │ ← top\n  │ 2 │\n  │ 1 │\n  └───┘  (after the 3 pushes)',q:'After the pop, which value is on top?',o:['1','2','3','Empty'],a:1,why:'A stack removes the last item added, so 3 leaves and 2 is on top.'},
-{t:'mc',vis:'      1\n     ╱ ╲\n    2   3\n   ╱ ╲\n  4   5',q:'How many leaf nodes (nodes with no children) does this tree have?',o:['2','3','4','5'],a:1,why:'Nodes 3, 4 and 5 have no children.'}],
-A:[
-{t:'mc',say:1,q:'What does CPU stand for?',o:['Central Processing Unit','Computer Personal Unit','Core Program Utility','Central Program Upload'],a:0,why:'CPU is the Central Processing Unit, the brain of the computer.'},
-{t:'mc',say:1,q:'What does HTML stand for?',o:['High Text Machine Language','HyperText Markup Language','Home Tool Markup Language','Hyper Transfer Mode Language'],a:1,why:'HTML is HyperText Markup Language, used to structure web pages.'},
-{t:'mc',say:1,q:'In programming, what is a loop?',o:['A way to store text','A bug in the code','A block of code that repeats','A type of file'],a:2,why:'A loop repeats a block of code until a condition is met.'},
-{t:'mc',say:1,q:'Which of these is an output device?',o:['Keyboard','Mouse','Microphone','Monitor'],a:3,why:'A monitor shows output. The others send input.'},
-{t:'mc',say:1,q:'In software, what does the word “bug” mean?',o:['A virus','A mistake in a program','A new feature','A slow computer'],a:1,why:'A bug is an error that makes software behave wrongly.'}],
-R:[
-{t:'mc',pass:'A variable is a named place in memory that stores a value. Its value can change while a program runs, while a constant stays fixed.',q:'According to the passage, how is a variable different from a constant?',o:['Its value can change','It is stored on disk','It has no name','It cannot hold numbers'],a:0,why:'The passage says a variable’s value can change while a constant stays fixed.'},
-{t:'mc',pass:'An algorithm is a finite, step-by-step set of instructions that solves a problem.',q:'Which two qualities does the passage say an algorithm has?',o:['Fast and short','Finite and step-by-step','Visual and colorful','Random and flexible'],a:1,why:'The definition says finite and step-by-step.'},
-{t:'mc',q:'Which is a valid variable name in most programming languages?',o:['2cats','my-var','total_score','class name'],a:2,why:'Names can’t start with a digit or contain hyphens or spaces.'},
-{t:'mc',q:'Which data type is best for storing true or false?',o:['String','Integer','Float','Boolean'],a:3,why:'Boolean holds exactly two values: true and false.'},
-{t:'txt',q:'Type the Python keyword used to define a function.',ans:['def'],why:'Functions in Python start with def.'}],
-K:[
-{t:'ord',q:'Tap the steps in the order a simple program runs them.',o:['Show the result','Read the input','Run the matching branch','Check the condition'],ans:['Read the input','Check the condition','Run the matching branch','Show the result'],why:'Input first, then the check, then the branch, then output.'},
-{t:'mc',q:'Trace it by hand:  x = 2;  x = x + 3;  x = x * 2.  What is x?',o:['7','10','12','5'],a:1,why:'2 + 3 = 5, then 5 × 2 = 10.'},
-{t:'mc',q:'for i in range(3): print(i) — how many times does it print?',o:['2','3','4','0'],a:1,why:'range(3) gives 0, 1 and 2, so it prints 3 times.'},
-{t:'ord',q:'Tap the numbers to sort them from smallest to largest.',o:['8','3','5','1'],ans:['1','3','5','8'],why:'Sorted ascending: 1, 3, 5, 8.'},
-{t:'mc',q:'You type print("Hi") and press Run. What appears on screen?',o:['print("Hi")','"Hi"','Hi','Nothing'],a:2,why:'print shows the text without the quotation marks.'}]};
-
 const $=s=>document.querySelector(s);
-const st={name:'',k:null,i:0,pts:0,right:0,streak:0,lock:false,sel:[]};
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const USERS={student:{pw:'play123',name:'Student',role:'student'},prof:{pw:'host123',name:'Professor',role:'staff'}};
+const DB={courses:[
+{id:'py',name:'Python Basics',timer:false,secs:20,qs:[
+{type:'mc',code:'x = 5\ny = 2\nprint(x + y)',q:'What does this program print?',opts:['7','52','x + y','Error'],a:0,tip:'The + operator adds two integers, so 5 + 2 gives 7.'},
+{type:'mc',code:'for i in range(3):\n    print(i)',q:'Which numbers are printed?',opts:['1 2 3','0 1 2','0 1 2 3','3'],a:1,tip:'range(3) starts at 0 and stops before 3.'},
+{type:'fill',code:'def greet(name):\n    return "Hi " + name\n\nprint(greet("Ana"))',q:'What text is printed?',a:'Hi Ana',tip:'The function joins "Hi " and the name, then print shows the result.'},
+{type:'mc',code:'nums = [4, 8, 15]\nprint(nums[1])',q:'What is the output?',opts:['4','8','15','1'],a:1,tip:'List indexes start at 0, so index 1 is the second item.'},
+{type:'fill',code:'if 3 > 5:\n    print("A")\nelse:\n    print("B")',q:'Which letter is printed?',a:'B',tip:'3 > 5 is false, so the else branch runs.'}]},
+{id:'jv',name:'Java Basics',timer:true,secs:20,qs:[
+{type:'mc',code:'int a = 10;\nint b = 3;\nSystem.out.println(a / b);',q:'What is printed?',opts:['3','3.33','4','Error'],a:0,tip:'Dividing two ints gives an int, so the decimal part is dropped.'},
+{type:'mc',code:'String s = "NU";\nSystem.out.println(s.length());',q:'What is printed?',opts:['1','2','NU','Error'],a:1,tip:'length() counts the characters: N and U.'},
+{type:'mc',code:'int[] arr = new int[3];\nSystem.out.println(arr[0]);',q:'What is printed?',opts:['null','0','Error','3'],a:1,tip:'New int arrays are filled with 0 by default.'},
+{type:'fill',code:'??? int MAX = 10;',q:'Which keyword makes MAX a constant? (one word)',a:'final',tip:'In Java, final means the value cannot be changed.'}]}]};
+DB.courses.forEach(c=>c.qs.forEach(q=>q.opts=q.opts||['','','','']));
+const copy=o=>JSON.parse(JSON.stringify(o));
+let PUB=copy(DB),U=null,streak=2,DONE=false,best={},G=null,E={ci:0,open:new Set()},lk=0,FB=[];
+
 function show(id){document.querySelectorAll('main>section').forEach(s=>s.hidden=s.id!==id);scrollTo(0,0)}
+function toast(t){const e=$('#toast');e.textContent=t;e.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(()=>e.hidden=true,2500)}
 
-$('#snips').innerHTML=Object.values(S).map(s=>`<div class="card"><div class="em">${s.e}</div><h3>${s.n}</h3><p>${s.d}</p><small>${s.s}</small></div>`).join('');
-$('#picks').innerHTML=Object.entries(S).map(([k,s])=>`<button class="card pick" aria-pressed="false" data-k="${k}"><div class="em">${s.e}</div><h3>${s.n}</h3><p>${s.d}</p></button>`).join('');
+/* login */
+function login(){const n=$('#u').value.trim().toLowerCase(),a=USERS[n];
+  if(!a||a.pw!==$('#pw').value){$('#lerr').textContent='Wrong username or password.';return}
+  U=a;$('#lerr').textContent='';$('#pw').value='';$('#who').hidden=false;$('#role').textContent=a.role==='staff'?'Staff / Host':'Student';dash()}
+$('#li').onclick=login;$('#pw').onkeydown=e=>{if(e.key==='Enter')login()};
+$('#out').onclick=()=>{U=null;$('#who').hidden=true;$('#u').value='';show('login')};
 
-function ready(){$('#start').disabled=!st.k}
-$('#go').onclick=()=>show('reg');
-$('#back1').onclick=()=>show('home');
-$('#picks').onclick=e=>{const b=e.target.closest('.pick');if(!b)return;st.k=b.dataset.k;document.querySelectorAll('.pick').forEach(x=>x.setAttribute('aria-pressed',x===b));ready()};
-$('#start').onclick=()=>{st.name=$('#nm').value.trim()||'Player';Object.assign(st,{i:0,pts:0,right:0,streak:0});show('quiz');render()};
-$('#again').onclick=()=>{st.k=null;$('#nm').value='';document.querySelectorAll('.pick').forEach(x=>x.setAttribute('aria-pressed','false'));ready();show('home')};
+/* dashboard */
+function dash(){
+  $('#hi').textContent='Welcome, '+U.name;$('#stk').textContent=streak;
+  const cs=PUB.courses,m=cs.length?Math.round(cs.reduce((s,c)=>s+(best[c.id]||0),0)/cs.length):0;$('#mas').textContent=m+'%';
+  $('#courses').innerHTML=cs.map(c=>`<div class="card"><div class="row"><h2 class="grow" style="margin:0">${esc(c.name)}</h2><span class="tag">${c.timer?'Timer '+c.secs+'s':'No timer'}</span><span class="tag">${c.qs.length} questions</span></div>
+  <div class="bar"><div style="width:${best[c.id]||0}%"></div></div><div class="row"><span class="grow" style="color:var(--mut)">Best: ${best[c.id]!=null?best[c.id]+'%':'not played yet'}</span><button class="btn" data-play="${esc(c.id)}">▶ Play</button></div></div>`).join('')||'<p>No published quizlets yet.</p>';
+  $('#toEdit').disabled=U.role!=='staff';$('#toEdit').title=U.role==='staff'?'':'Staff accounts only';
+  show('dash');
+}
+$('#courses').onclick=e=>{const b=e.target.closest('[data-play]');if(b)start(b.dataset.play)};
 
-function render(){
-  const q=Q[st.k][st.i];st.lock=false;st.sel=[];
-  $('#prog').style.width=(st.i/5*100)+'%';
-  $('#count').textContent=`${S[st.k].n} quiz · Question ${st.i+1} of 5`;
-  $('#score').textContent=`${st.pts} pts${st.streak>1?' · 🔥 '+st.streak+' in a row':''}`;
-  let h='';
-  if(q.say)h+=`<button class="ghost" id="listen" style="margin-bottom:1rem">🔊 Listen to the question</button>`;
-  if(q.pass)h+=`<blockquote>${q.pass}</blockquote>`;
-  if(q.vis)h+=`<pre class="vis">${q.vis}</pre>`;
-  h+=`<h2>${q.q}</h2>`;
-  if(q.t==='mc')h+=`<div class="opts">${q.o.map((o,j)=>`<button class="opt" data-j="${j}">${o}</button>`).join('')}</div>`;
-  if(q.t==='ord')h+=`<div class="picked" id="picked">Your order: tap the items below</div><div class="chips">${q.o.map((o,j)=>`<button class="chip" data-j="${j}">${o}</button>`).join('')}</div><button class="ghost" id="clr">Clear</button>`;
-  if(q.t==='txt')h+=`<input type="text" id="ti" placeholder="Type your answer" autocomplete="off"><div class="row"><button class="btn" id="chk">Check answer</button></div>`;
-  h+=`<div id="fb"></div>`;
-  $('#qbox').innerHTML=h;
-  if(q.say)$('#listen').onclick=()=>{try{speechSynthesis.cancel();const t=q.q+'. '+q.o.map((o,j)=>'Option '+'ABCD'[j]+': '+o).join('. ');speechSynthesis.speak(new SpeechSynthesisUtterance(t))}catch(e){}};
-  if(q.t==='txt'){const go=()=>{if(st.lock)return;const v=$('#ti').value.trim().toLowerCase();if(!v)return;done(q.ans.includes(v),q)};$('#chk').onclick=go;$('#ti').onkeydown=e=>{if(e.key==='Enter')go()}}
-}
-$('#qbox').addEventListener('click',e=>{
-  if(st.lock)return;const q=Q[st.k][st.i];
-  const o=e.target.closest('.opt');
-  if(o){const j=+o.dataset.j;document.querySelectorAll('.opt').forEach((b,x)=>{b.disabled=true;if(x===q.a)b.classList.add('ok');else if(x===j)b.classList.add('bad')});done(j===q.a,q);return}
-  const c=e.target.closest('.chip');
-  if(c){c.disabled=true;st.sel.push(c.textContent);$('#picked').textContent='Your order: '+st.sel.join(' → ');if(st.sel.length===q.o.length)done(st.sel.join('|')===q.ans.join('|'),q);return}
-  if(e.target.id==='clr'){st.sel=[];$('#picked').textContent='Your order: tap the items below';document.querySelectorAll('.chip').forEach(b=>b.disabled=false)}
-});
-function done(ok,q){
-  st.lock=true;
-  if(ok){st.right++;st.streak++;st.pts+=10+(st.streak>1?5:0)}else st.streak=0;
-  document.querySelectorAll('.chip,#chk,#ti,#clr').forEach(b=>b.disabled=true);
-  $('#score').textContent=`${st.pts} pts${st.streak>1?' · 🔥 '+st.streak+' in a row':''}`;
-  const last=st.i===4;
-  $('#fb').innerHTML=`<div class="fb"><strong style="color:var(${ok?'--ok':'--bad'})">${ok?'Correct!':'Not quite.'}</strong> ${q.why}</div><div class="row"><button class="btn" id="nx">${last?'See my result':'Next question'}</button></div>`;
-  $('#nx').focus();
-  $('#nx').onclick=()=>{try{speechSynthesis.cancel()}catch(e){}if(last)finish();else{st.i++;render()}};
-}
-function finish(){
-  const p=Math.round(st.right/5*100),s=S[st.k];
-  $('#prog').style.width='100%';
-  $('#rname').textContent=`${st.name} · ${s.n} quiz · ${st.right} of 5 correct · ${st.pts} pts`;
-  $('#rpct').textContent=p+'%';
-  let t,m,tips=s.tips;
-  if(p>=80){t='Proficient: this style works for you.';m=`Great work, ${st.name}! You handled the ${s.n.toLowerCase()} format with confidence. Keep studying the way you like. It’s clearly paying off.`;tips=['Keep using this style for new topics.','Challenge yourself with harder material in the same format.','Teach a classmate. It locks in what you know.']}
-  else if(p>=40){t='Developing: you’re getting there.';m=`Not bad, ${st.name}. You have the basics, and some habits would help this style work harder for you:`}
-  else{t='Struggling: this style may not be your best fit.';m=`This round was tough, ${st.name}. Try these tips for ${s.n.toLowerCase()} learning, or register again and test another style to compare your results:`}
-  $('#rtitle').textContent=t;$('#rmsg').textContent=m;
-  $('#rtips').innerHTML=tips.map(x=>`<li>${x}</li>`).join('');
-  show('res');
-}
+/* play */
+function start(id){const c=copy(PUB.courses.find(x=>x.id===id));if(!c.qs.length)return;G={c,i:0,ans:[],t:0,iv:null};show('play');rp()}
+function tick(t){clearInterval(G.iv);const el=$('#tm');if(!G.c.timer){el.textContent='';return}
+  G.t=t;el.textContent='⏱ '+G.t+'s';G.iv=setInterval(()=>{G.t--;el.textContent='⏱ '+G.t+'s';if(G.t<=0){clearInterval(G.iv);go(1)}},1000)}
+function done(v){return v!==undefined&&v!==''}
+function rp(){const c=G.c,q=c.qs[G.i],a=G.ans[G.i],n=c.qs.length;
+  $('#code').innerHTML=q.code.split('\n').map((l,k)=>`<div><b>${k+1}</b>${esc(l)}</div>`).join('');
+  $('#qq').innerHTML=`<div style="color:var(--mut);font-size:.85rem">${esc(c.name)} · Question ${G.i+1} of ${n}</div><h2>${esc(q.q)}</h2>`+
+   (q.type==='fill'?`<input id="fi" value="${esc(a||'')}" placeholder="Type your answer" autocomplete="off">`:`<div class="opts">${q.opts.map((o,j)=>`<button class="opt${a===j?' sel':''}" data-j="${j}">${esc(o)}</button>`).join('')}</div>`);
+  $('#prev').disabled=G.i===0;$('#skip').hidden=c.timer;$('#next').textContent=G.i===n-1?'Finish':'Next';
+  upd();tick(c.secs)}
+function upd(){const a=G.ans[G.i];$('#next').disabled=!done(a);$('#pp').textContent=Math.round(G.ans.filter(done).length/G.c.qs.length*100)+'%'}
+function go(d){clearInterval(G.iv);if(G.i+d>=G.c.qs.length)return fin();G.i=Math.max(0,G.i+d);rp()}
+$('#qq').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;G.ans[G.i]=+b.dataset.j;document.querySelectorAll('.opt').forEach(x=>x.classList.toggle('sel',x===b));upd()});
+$('#qq').addEventListener('input',e=>{if(e.target.id==='fi'){G.ans[G.i]=e.target.value;upd()}});
+$('#prev').onclick=()=>go(-1);$('#next').onclick=()=>go(1);$('#skip').onclick=()=>go(1);
+$('#pz').onclick=()=>{clearInterval(G.iv);$('#pause').hidden=false};
+$('#rs').onclick=()=>{$('#pause').hidden=true;if(G.c.timer)tick(Math.max(G.t,1))};
+$('#ex').onclick=()=>{$('#pause').hidden=true;dash()};
+
+/* results */
+function fin(){const c=G.c,n=c.qs.length;let ok=0,ex='';
+  c.qs.forEach((q,k)=>{const a=G.ans[k],fill=q.type==='fill',good=fill?String(a||'').trim().toLowerCase()===String(q.a).trim().toLowerCase():a===q.a;
+    if(good)ok++;else ex+=`<div class="ex"><b>Q${k+1}. ${esc(q.q)}</b><br>Your answer: ${done(a)?esc(fill?a:q.opts[a]):'(none)'}<br>Correct answer: ${esc(fill?q.a:q.opts[q.a])}<br><em>${esc(q.tip||'Review this topic and try again.')}</em></div>`});
+  const p=Math.round(ok/n*100);best[c.id]=Math.max(best[c.id]||0,p);if(!DONE){DONE=true;streak++}
+  const T=p>=81?['Build succeeded.','Program runs fine. ✔','var(--ok)']:p>=60?['Build succeeded with warnings.','Program runs, but a few outputs are unexpected (logic errors).','var(--warn)']:p>=30?['Build succeeded.','Program runs up to a point, then crashes (runtime exception).','var(--bad)']:['Build failed.','The code could not run at all (crashes before running).','var(--bad)'];
+  $('#rl').textContent=`${c.name} · ${ok} of ${n} correct`;$('#rp').textContent=p+'%';
+  $('#rc').innerHTML=`$ run ${esc(c.name.toLowerCase().replace(/ /g,'_'))}\n&gt; ${T[0]}\n<span style="color:${T[2]}">&gt; ${T[1]}</span>`;
+  $('#rs2').textContent=streak;$('#rx').innerHTML=ex||'<p>No wrong answers. Nothing to review!</p>';
+  const rows=[{n:'Mika',s:100},{n:'Jon',s:80},{n:'Lia',s:60},{n:U.name+' (you)',s:p,me:1},{n:'Carlo',s:20}].sort((x,y)=>y.s-x.s);
+  $('#lb').innerHTML=rows.map(r=>`<li class="${r.me?'me':''}">${esc(r.n)} — ${r.s}%</li>`).join('');
+  lk=0;$('#fbt').value='';$('#fbm').hidden=true;lik();show('res')}
+function lik(){$('#lik').innerHTML=[1,2,3,4,5].map(n=>`<button aria-pressed="${lk===n}" data-n="${n}" aria-label="${n} out of 5">${n}</button>`).join('')}
+$('#lik').onclick=e=>{const b=e.target.closest('[data-n]');if(b){lk=+b.dataset.n;lik()}};
+$('#fbs').onclick=()=>{if(!lk){toast('Pick a rating from 1 to 5 first.');return}FB.push({r:lk,t:$('#fbt').value});$('#fbm').hidden=false};
+$('#rb').onclick=dash;
+
+/* editor */
+$('#toEdit').onclick=()=>{E.ci=0;E.open=new Set();re();show('edit')};
+$('#eb').onclick=dash;
+function tab(n){$('#p1').hidden=n!==1;$('#p2').hidden=n!==2;$('#t1').setAttribute('aria-selected',n===1);$('#t2').setAttribute('aria-selected',n===2)}
+$('#t1').onclick=()=>tab(1);$('#t2').onclick=()=>tab(2);
+const sum=(k,q)=>`Question ${k+1}: ${String(q.q).slice(0,48)}`;
+function re(){const c=DB.courses[E.ci];
+  $('#ecs').innerHTML=DB.courses.map((x,k)=>`<option value="${k}"${k===E.ci?' selected':''}>${esc(x.name)}</option>`).join('');
+  $('#etm').checked=c.timer;$('#esecs').value=c.secs;
+  $('#qlist').innerHTML=c.qs.map((q,k)=>`<details data-k="${k}"${E.open.has(k)?' open':''}><summary>${esc(sum(k,q))}</summary>
+  <label>Format</label><select data-f="type"><option value="mc"${q.type==='mc'?' selected':''}>Multiple choice</option><option value="fill"${q.type==='fill'?' selected':''}>Fill in the blank</option></select>
+  <label>Code shown on the top screen</label><textarea data-f="code" rows="4">${esc(q.code)}</textarea>
+  <label>Question</label><input data-f="q" value="${esc(q.q)}">
+  ${q.type==='fill'?`<label>Correct answer</label><input data-f="a" value="${esc(q.a)}">`:`<label>Answers (select the correct one)</label>`+q.opts.map((o,j)=>`<div class="orow"><input type="radio" name="r${k}" data-f="a" value="${j}"${q.a===j?' checked':''} aria-label="Correct answer ${j+1}"><input data-f="o${j}" value="${esc(o)}"></div>`).join('')}
+  <label>Tip shown when answered wrong</label><textarea data-f="tip" rows="2" style="font-family:inherit">${esc(q.tip)}</textarea>
+  <div class="row" style="margin-top:.7rem"><button class="ghost" data-act="up">↑ Move up</button><button class="ghost" data-act="dn">↓ Move down</button><button class="ghost" data-act="del">Delete</button></div></details>`).join('')}
+$('#ecs').onchange=e=>{E.ci=+e.target.value;E.open=new Set();re()};
+$('#etm').onchange=e=>{DB.courses[E.ci].timer=e.target.checked};
+$('#esecs').oninput=e=>{DB.courses[E.ci].secs=Math.max(5,Math.min(120,+e.target.value||20))};
+$('#qlist').addEventListener('toggle',e=>{const d=e.target;if(d.dataset&&d.dataset.k!=null){const k=+d.dataset.k;d.open?E.open.add(k):E.open.delete(k)}},true);
+$('#qlist').addEventListener('input',e=>{const f=e.target.dataset.f;if(!f)return;const d=e.target.closest('details'),k=+d.dataset.k,q=DB.courses[E.ci].qs[k];
+  if(f==='type'){q.type=e.target.value;q.a=q.type==='mc'?0:'';re();return}
+  if(f==='a'&&q.type==='mc')q.a=+e.target.value;
+  else if(/^o\d$/.test(f))q.opts[+f[1]]=e.target.value;
+  else q[f]=e.target.value;
+  if(f==='q')d.querySelector('summary').textContent=sum(k,q)});
+$('#qlist').addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const qs=DB.courses[E.ci].qs,k=+b.closest('details').dataset.k,a=b.dataset.act;
+  if(a==='del')qs.splice(k,1);
+  else{const j=a==='up'?k-1:k+1;if(j<0||j>=qs.length)return;[qs[k],qs[j]]=[qs[j],qs[k]]}
+  E.open=new Set();re()});
+$('#addq').onclick=()=>{const qs=DB.courses[E.ci].qs;qs.push({type:'mc',code:'print("hello")',q:'New question',opts:['A','B','C','D'],a:0,tip:''});E.open=new Set([qs.length-1]);re()};
+$('#pub').onclick=()=>{PUB=copy(DB);toast('Published! Students now see your latest version.')};
 </script>
 </body>
 </html>
